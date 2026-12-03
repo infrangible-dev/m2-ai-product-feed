@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Infrangible_AiProductFeed::infrangible_aiproductfeed" title="AI Product Feed" translate="title" module="Infrangible_AiProductFeed" sortOrder="77" resource="Infrangible_AiProductFeed::infrangible_aiproductfeed" parent="Infrangible_Foundation::menu"/>
+        <add id="Infrangible_AiProductFeed::infrangible_aiproductfeed_openai_attribute" title="OpenAI Feed Attributes" translate="title" module="Infrangible_AiProductFeed" sortOrder="10" resource="Infrangible_AiProductFeed::infrangible_aiproductfeed" action="infrangible_aiproductfeed/openai_attribute/index" parent="Infrangible_AiProductFeed::infrangible_aiproductfeed"/>
+    </menu>
+</config>

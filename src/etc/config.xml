@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <infrangible_catalogproductfeed>
+            <integration>
+                <openai>Infrangible\AiProductFeed\Model\Integration\OpenAi</openai>
+            </integration>
+        </infrangible_catalogproductfeed>
+        <infrangible_aiproductfeed>
+            <openai>
+                <enable>0</enable>
+                <schedule>0 */6 * * *</schedule>
+                <use_for_delta>1</use_for_delta>
+                <target_countries>US</target_countries>
+                <store_country>US</store_country>
+                <accepts_returns>1</accepts_returns>
+                <return_deadline_in_days>30</return_deadline_in_days>
+            </openai>
+        </infrangible_aiproductfeed>
+    </default>
+</config>

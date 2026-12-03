@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_aiproductfeed" sortOrder="77" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+            <tab>infrangible</tab>
+            <class>separator-top</class>
+            <label>AI Product Feed</label>
+            <resource>Infrangible_AiProductFeed::config_infrangible_aiproductfeed</resource>
+            <group id="openai" sortOrder="10" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>OpenAI (ChatGPT Shopping)</label>
+                <comment>Writes the products of the store view as product feed in the format of OpenAI. Enter the address of the feed as hosted URL in the merchant portal of OpenAI. The feed attributes are in Infrangible > AI Product Feed > OpenAI Feed Attributes.</comment>
+                <field id="enable" type="select" sortOrder="10" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+                <field id="feed_url" type="label" sortOrder="20" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Feed Address</label>
+                    <comment>Exists after the first export of the store view.</comment>
+                    <frontend_model>Infrangible\AiProductFeed\Block\Adminhtml\System\Config\FeedUrl</frontend_model>
+                </field>
+                <field id="schedule" type="text" sortOrder="30" translate="label comment" showInDefault="1">
+                    <label>Schedule of the Full Export</label>
+                    <comment>Cron expression, for example 0 */6 * * * for every six hours. The cron job of the full export of the product feed checks it every 15 minutes.</comment>
+                </field>
+                <field id="use_for_delta" type="select" sortOrder="40" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Update changed Products</label>
+                    <comment>The delta export of the product feed updates the products in the feed whose price, stock or feed attributes changed, every minute.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="seller_name" type="text" sortOrder="50" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Seller Name</label>
+                    <comment>Empty: the store name of the store information, else the name of the store view.</comment>
+                </field>
+                <field id="brand" type="text" sortOrder="60" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Brand</label>
+                    <comment>For products without brand. Empty: the seller name.</comment>
+                </field>
+                <field id="target_countries" type="multiselect" sortOrder="70" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Target Countries</label>
+                    <comment>The countries the products are offered in. OpenAI currently uses the United States; other countries only after OpenAI confirmed them.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Locale\Country</source_model>
+                    <can_be_empty>0</can_be_empty>
+                </field>
+                <field id="store_country" type="select" sortOrder="80" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Store Country</label>
+                    <source_model>Magento\Config\Model\Config\Source\Locale\Country</source_model>
+                </field>
+                <field id="accepts_returns" type="select" sortOrder="90" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Accepts Returns</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="return_deadline_in_days" type="text" sortOrder="100" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Return Deadline in Days</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="accepts_returns">1</field>
+                    </depends>
+                </field>
+                <field id="return_policy" type="text" sortOrder="110" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Return Policy</label>
+                    <comment>Address of the page with the return policy, absolute or relative to the store, for example returns.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

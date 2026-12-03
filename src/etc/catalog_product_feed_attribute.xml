@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config>
+    <custom_fields>
+        <custom_field name="openai_additional_image_urls">
+            <label>OpenAI: Additional Image URLs</label>
+            <model>Infrangible\AiProductFeed\Model\Attribute\Custom\AdditionalImageUrls</model>
+        </custom_field>
+        <custom_field name="openai_availability">
+            <label>OpenAI: Availability</label>
+            <model>Infrangible\AiProductFeed\Model\Attribute\Custom\Availability</model>
+        </custom_field>
+        <custom_field name="openai_product_category">
+            <label>OpenAI: Product Category</label>
+            <model>Infrangible\AiProductFeed\Model\Attribute\Custom\ProductCategory</model>
+        </custom_field>
+    </custom_fields>
+</config>

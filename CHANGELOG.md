@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+### Changed
+
+- The values of the feed fields are normalized with a declared return type instead of `mixed` (PhpStorm: "Type can be
+  narrowed").
+
 ## 1.0.0
 
 ### Added

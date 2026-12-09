@@ -2,7 +2,7 @@
     "name": "infrangible/m2-ai-product-feed",
     "description": "Brings the products of the shop into ChatGPT: a product feed in the format of OpenAI for ChatGPT shopping, with variants, prices, availability and images, kept up to date by the product feed export.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "keywords": [
         "Magento",

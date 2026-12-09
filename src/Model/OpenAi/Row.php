@@ -99,9 +99,10 @@ class Row
      * @param string $field
      * @param mixed $value
      *
-     * @return mixed
+     * @return array|bool|int|string|null
+     * @phpstan-return list<string>|array<string, string>|bool|int|string|null
      */
-    private function normalize(string $field, mixed $value): mixed
+    private function normalize(string $field, mixed $value): array|bool|int|string|null
     {
         if (in_array($field, self::LIST_FIELDS, true)) {
             $list = array_values(

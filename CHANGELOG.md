@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2
+
+### Changed
+
+- Requires Infrangible Catalog Product Feed 2.2.0, which now contains the parts that other product feeds also need: the
+  rows of variants, the feed file, the additional images, the availability and the category path. The feed and the
+  names of the custom fields stay the same.
+
+### Fixed
+
+- Products that sold out by an order, and prices changed by imports, catalog price rules or the dates of special
+  prices, stayed in the feed as they were until the next full export. The delta export now updates them.
+
 ## 1.0.1
 
 ### Changed

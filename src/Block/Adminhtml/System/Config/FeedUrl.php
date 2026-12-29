@@ -12,14 +12,11 @@ namespace Infrangible\AiProductFeed\Block\Adminhtml\System\Config;
 
 use Infrangible\AiProductFeed\Model\OpenAi\FeedFile;
 use Magento\Backend\Block\Template\Context;
-use Magento\Config\Block\System\Config\Form\Field;
-use Magento\Framework\Data\Form\Element\AbstractElement;
-use Magento\Store\Model\Store;
 
 /**
  * Shows the addresses of the OpenAI feeds: of the store view of the scope, or of all store views.
  */
-class FeedUrl extends Field
+class FeedUrl extends \Infrangible\CatalogProductFeed\Block\Adminhtml\System\Config\FeedUrl
 {
     /**
      * @param Context $context
@@ -33,63 +30,12 @@ class FeedUrl extends Field
     }
 
     /**
-     * Returns the addresses as list, with a note for feeds that were not exported yet.
+     * Returns the OpenAI feeds.
      *
-     * @param AbstractElement $element
-     *
-     * @return string
+     * @return FeedFile
      */
-    protected function _getElementHtml(AbstractElement $element): string
+    protected function getFeedFile(): FeedFile
     {
-        $lines = [];
-
-        foreach ($this->getScopeStores() as $store) {
-            $url = $this->feedFile->getUrl($store);
-            $line = sprintf(
-                '%s: <a href="%s" target="_blank" rel="noopener">%s</a>',
-                $this->_escaper->escapeHtml($store->getName()),
-                $this->_escaper->escapeUrl($url),
-                $this->_escaper->escapeHtml($url)
-            );
-
-            if (! $this->feedFile->exists($store->getCode())) {
-                $line .= ' ' . $this->_escaper->escapeHtml(__('(not exported yet)')->render());
-            }
-
-            $lines[] = $line;
-        }
-
-        return implode('<br>', $lines);
-    }
-
-    /**
-     * Returns the store views of the scope of the settings page.
-     *
-     * @return Store[]
-     */
-    private function getScopeStores(): array
-    {
-        $storeId = $this->getRequest()->getParam('store');
-        $websiteId = $this->getRequest()->getParam('website');
-        $stores = [];
-
-        foreach ($this->_storeManager->getStores() as $store) {
-            if (! $store instanceof Store) {
-                continue;
-            }
-
-            if (is_scalar($storeId) && (string)$storeId !== '' && (string)$store->getId() !== (string)$storeId) {
-                continue;
-            }
-
-            if (is_scalar($websiteId) && (string)$websiteId !== '' &&
-                (string)$store->getWebsiteId() !== (string)$websiteId) {
-                continue;
-            }
-
-            $stores[] = $store;
-        }
-
-        return $stores;
+        return $this->feedFile;
     }
 }

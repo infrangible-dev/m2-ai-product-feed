@@ -9,15 +9,15 @@
     <custom_fields>
         <custom_field name="openai_additional_image_urls">
             <label>OpenAI: Additional Image URLs</label>
-            <model>Infrangible\AiProductFeed\Model\Attribute\Custom\AdditionalImageUrls</model>
+            <model>Infrangible\CatalogProductFeed\Model\Attribute\Custom\AdditionalImageUrls</model>
         </custom_field>
         <custom_field name="openai_availability">
             <label>OpenAI: Availability</label>
-            <model>Infrangible\AiProductFeed\Model\Attribute\Custom\Availability</model>
+            <model>Infrangible\CatalogProductFeed\Model\Attribute\Custom\Availability</model>
         </custom_field>
         <custom_field name="openai_product_category">
             <label>OpenAI: Product Category</label>
-            <model>Infrangible\AiProductFeed\Model\Attribute\Custom\ProductCategory</model>
+            <model>Infrangible\CatalogProductFeed\Model\Attribute\Custom\CategoryPath</model>
         </custom_field>
     </custom_fields>
 </config>

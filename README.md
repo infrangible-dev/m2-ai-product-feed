@@ -93,7 +93,7 @@ bin/magento task:catalog_product_feed_full --force --integration=openai
 
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
 - PHP 8.1 or newer
-- [Infrangible Catalog Product Feed](https://www.infrangible.dev/modules/catalog-product-feed) 2.1 or newer
+- [Infrangible Catalog Product Feed](https://www.infrangible.dev/modules/catalog-product-feed) 2.2 or newer
 
 ## Installation
 
